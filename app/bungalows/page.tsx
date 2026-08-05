@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Shield, Sparkles, Ruler, Trees } from "lucide-react";
+import { Sparkles, Ruler } from "lucide-react";
 import { MetalButton } from "@/components/ui/liquid-glass-button";
 
 const bungalows = [
@@ -50,7 +50,7 @@ export default function BungalowsPage() {
             transition={{ delay: 0.2 }}
             className="text-neutral-500 mt-4 text-base md:text-lg"
           >
-            Conçus avec des matériaux durables et une isolation thermique renforcée pour un confort absolu toute l'année.
+            Conçus avec des matériaux durables et une isolation thermique renforcée pour un confort absolu toute l&apos;année.
           </motion.p>
         </div>
 

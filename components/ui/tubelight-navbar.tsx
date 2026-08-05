@@ -20,13 +20,15 @@ interface TubelightNavbarProps {
 
 export function TubelightNavbar({ items, activeUrl, className }: TubelightNavbarProps) {
   const [activeTab, setActiveTab] = useState(activeUrl || "/");
+  const [prevActiveUrl, setPrevActiveUrl] = useState(activeUrl);
   const [isMobile, setIsMobile] = useState(false);
 
-  useEffect(() => {
+  if (activeUrl !== prevActiveUrl) {
+    setPrevActiveUrl(activeUrl);
     if (activeUrl) {
       setActiveTab(activeUrl);
     }
-  }, [activeUrl]);
+  }
 
   useEffect(() => {
     const handleResize = () => {

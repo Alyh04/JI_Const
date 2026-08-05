@@ -89,7 +89,7 @@ export default function PrestationsPage() {
             transition={{ delay: 0.2 }}
             className="text-neutral-500 mt-4 text-base md:text-lg"
           >
-            JI Construction réalise tous vos projets de construction, de rénovation et d'aménagement avec un savoir-faire d'excellence.
+            JI Construction réalise tous vos projets de construction, de rénovation et d&apos;aménagement avec un savoir-faire d&apos;excellence.
           </motion.p>
         </div>
 
