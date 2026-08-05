@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
 import type { Metadata } from "next"
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -15,7 +15,8 @@ const fontMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "JI Construction | BTP & Bungalows Modernes",
-  description: "Entreprise premium de BTP et conception de bungalows modernes sur-mesure. Découvrez nos projets et obtenez un devis gratuit.",
+  description:
+    "Entreprise premium de BTP et conception de bungalows modernes sur-mesure. Découvrez nos projets et obtenez un devis gratuit.",
 }
 
 export default function RootLayout({
@@ -27,14 +28,17 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        geist.variable
+      )}
     >
-      <body className="min-h-screen bg-white text-neutral-900 flex flex-col justify-between">
+      <body className="flex min-h-screen flex-col justify-between bg-white text-neutral-900">
         <ThemeProvider>
           <Navbar />
-          <main className="flex-1 w-full pt-16 md:pt-0">
-            {children}
-          </main>
+          <main className="w-full flex-1 pt-16 md:pt-0">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

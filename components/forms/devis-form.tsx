@@ -2,12 +2,7 @@
 
 import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-} from "@/components/ui/field"
+import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -48,8 +43,8 @@ export function DevisForm() {
 
   if (sent) {
     return (
-      <div className="text-center py-16">
-        <p className="text-2xl font-bold text-white mb-3">Demande envoyée !</p>
+      <div className="py-16 text-center">
+        <p className="mb-3 text-2xl font-bold text-white">Demande envoyée !</p>
         <p className="text-white/70">
           Votre messagerie va s&apos;ouvrir avec votre demande de devis
           pré-remplie. Nous revenons vers vous sous 48h ouvrées.
@@ -62,7 +57,7 @@ export function DevisForm() {
     <form onSubmit={handleSubmit}>
       <FieldGroup>
         <FieldSet>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="devis-name" className="text-white">
                 Nom complet
@@ -74,7 +69,7 @@ export function DevisForm() {
                 onChange={handleChange}
                 placeholder="Ex: Jean Dupont"
                 required
-                className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+                className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
               />
             </Field>
             <Field>
@@ -89,7 +84,7 @@ export function DevisForm() {
                 onChange={handleChange}
                 placeholder="Ex: 06 12 34 56 78"
                 required
-                className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+                className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
               />
             </Field>
           </div>
@@ -106,11 +101,11 @@ export function DevisForm() {
               onChange={handleChange}
               placeholder="Ex: jean.dupont@email.com"
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="devis-type" className="text-white">
                 Type de projet
@@ -120,7 +115,7 @@ export function DevisForm() {
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
-                className="px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white text-sm w-full focus:outline-none focus:border-white/60"
+                className="w-full rounded-xl border border-white/30 bg-white/20 px-4 py-3 text-sm text-white focus:border-white/60 focus:outline-none"
               >
                 {DEVIS_PROJECT_TYPES.map((type) => (
                   <option
@@ -142,7 +137,7 @@ export function DevisForm() {
                 name="budget"
                 value={formData.budget}
                 onChange={handleChange}
-                className="px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white text-sm w-full focus:outline-none focus:border-white/60"
+                className="w-full rounded-xl border border-white/30 bg-white/20 px-4 py-3 text-sm text-white focus:border-white/60 focus:outline-none"
               >
                 {DEVIS_BUDGETS.map((budget) => (
                   <option
@@ -169,7 +164,7 @@ export function DevisForm() {
               rows={4}
               placeholder="Décrivez votre projet avec le plus de précisions possibles..."
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
         </FieldSet>

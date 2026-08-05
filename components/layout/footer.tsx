@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import React from "react";
-import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
-import Image from "next/image";
+import React from "react"
+import Link from "next/link"
+import { Mail, Phone, MapPin } from "lucide-react"
+import Image from "next/image"
 
 const bricks = Array.from({ length: 20 }, (_, i) => ({
   id: i,
@@ -11,11 +11,11 @@ const bricks = Array.from({ length: 20 }, (_, i) => ({
   delay: `${i * 0.7}s`,
   duration: `${4 + (i % 3) * 2}s`,
   size: 30 + (i % 3) * 15,
-}));
+}))
 
 export function Footer() {
   return (
-    <footer className="w-full text-neutral-300 border-t border-neutral-900 relative overflow-hidden">
+    <footer className="relative w-full overflow-hidden border-t border-neutral-900 text-neutral-300">
       {/* Falling Bricks Animation Background */}
       <div className="absolute inset-0 z-0 bg-neutral-950">
         <style>{`
@@ -42,40 +42,75 @@ export function Footer() {
           />
         ))}
       </div>
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 relative z-10">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-12 md:grid-cols-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="JI Construction" width={140} height={40} className="h-10 w-auto" />
-            <span className="text-white font-extrabold text-2xl">JI Construction</span>
+            <Image
+              src="/logo.png"
+              alt="JI Construction"
+              width={140}
+              height={40}
+              className="h-10 w-auto"
+            />
+            <span className="text-2xl font-extrabold text-white">
+              JI Construction
+            </span>
           </div>
-          <p className="text-neutral-500 text-sm leading-relaxed">
-            Votre partenaire de confiance pour tous vos chantiers de BTP et la conception de bungalows modernes et haut de gamme.
+          <p className="text-sm leading-relaxed text-neutral-500">
+            Votre partenaire de confiance pour tous vos chantiers de BTP et la
+            conception de bungalows modernes et haut de gamme.
           </p>
         </div>
 
         <div>
-          <h4 className="text-white font-bold text-base mb-4 tracking-wide">JI Construction</h4>
+          <h4 className="mb-4 text-base font-bold tracking-wide text-white">
+            JI Construction
+          </h4>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+              <Link href="/" className="transition-colors hover:text-primary">
+                Accueil
+              </Link>
             </li>
             <li>
-              <Link href="/prestations" className="hover:text-primary transition-colors">Prestations BTP</Link>
+              <Link
+                href="/prestations"
+                className="transition-colors hover:text-primary"
+              >
+                Prestations BTP
+              </Link>
             </li>
             <li>
-              <Link href="/bungalows" className="hover:text-primary transition-colors">Nos Bungalows</Link>
+              <Link
+                href="/bungalows"
+                className="transition-colors hover:text-primary"
+              >
+                Nos Bungalows
+              </Link>
             </li>
             <li>
-              <Link href="/devis" className="hover:text-primary transition-colors">Demande de devis</Link>
+              <Link
+                href="/devis"
+                className="transition-colors hover:text-primary"
+              >
+                Demande de devis
+              </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
+              <Link
+                href="/contact"
+                className="transition-colors hover:text-primary"
+              >
+                Contact
+              </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-white font-bold text-base mb-4 tracking-wide">Prestations</h4>
+          <h4 className="mb-4 text-base font-bold tracking-wide text-white">
+            Prestations
+          </h4>
           <ul className="space-y-2 text-sm text-neutral-400">
             <li>Gros Œuvre / Maçonnerie</li>
             <li>Charpente & Couverture</li>
@@ -86,24 +121,27 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-4 text-sm">
-          <h4 className="text-white font-bold text-base tracking-wide">Contact direct</h4>
+          <h4 className="text-base font-bold tracking-wide text-white">
+            Contact direct
+          </h4>
           <div className="flex items-center gap-2">
-            <Phone className="size-4 text-primary shrink-0" />
+            <Phone className="size-4 shrink-0 text-primary" />
             <span>+33 (0)1 23 45 67 89</span>
           </div>
           <div className="flex items-center gap-2">
-            <Mail className="size-4 text-primary shrink-0" />
+            <Mail className="size-4 shrink-0 text-primary" />
             <span>contact@jiconstruction.fr</span>
           </div>
           <div className="flex items-start gap-2">
-            <MapPin className="size-4 text-primary shrink-0 mt-0.5" />
+            <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
             <span>128 Rue du Bâtiment, 75017 Paris, France</span>
           </div>
         </div>
       </div>
-      <div className="border-t border-neutral-900 py-6 text-center text-xs text-neutral-600 bg-neutral-950/80 relative z-10">
-        &copy; {new Date().getFullYear()} JI Construction. Tous droits réservés. Mentions Légales.
+      <div className="relative z-10 border-t border-neutral-900 bg-neutral-950/80 py-6 text-center text-xs text-neutral-600">
+        &copy; {new Date().getFullYear()} JI Construction. Tous droits réservés.
+        Mentions Légales.
       </div>
     </footer>
-  );
+  )
 }

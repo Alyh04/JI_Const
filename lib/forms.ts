@@ -31,7 +31,15 @@ export const DEVIS_BUDGETS = [
 export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@jiconstruction.fr"
 
-function buildMailto({ to, subject, body }: { to: string; subject: string; body: string }) {
+function buildMailto({
+  to,
+  subject,
+  body,
+}: {
+  to: string
+  subject: string
+  body: string
+}) {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
@@ -49,9 +57,11 @@ export function buildContactMailto(data: ContactFormData): string {
 
 export function buildDevisMailto(data: DevisFormData): string {
   const typeLabel =
-    DEVIS_PROJECT_TYPES.find((type) => type.value === data.type)?.label ?? data.type
+    DEVIS_PROJECT_TYPES.find((type) => type.value === data.type)?.label ??
+    data.type
   const budgetLabel =
-    DEVIS_BUDGETS.find((budget) => budget.value === data.budget)?.label ?? data.budget
+    DEVIS_BUDGETS.find((budget) => budget.value === data.budget)?.label ??
+    data.budget
 
   const subject = `[Demande de devis] ${data.name}`
   const body = [

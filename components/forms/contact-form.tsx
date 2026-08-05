@@ -2,12 +2,7 @@
 
 import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-} from "@/components/ui/field"
+import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -42,11 +37,11 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="text-center py-16">
-        <p className="text-2xl font-bold text-white mb-3">Merci !</p>
+      <div className="py-16 text-center">
+        <p className="mb-3 text-2xl font-bold text-white">Merci !</p>
         <p className="text-white/70">
-          Votre messagerie va s&apos;ouvrir avec le message pré-rempli.
-          Si ce n&apos;est pas le cas, écrivez-nous directement sur
+          Votre messagerie va s&apos;ouvrir avec le message pré-rempli. Si ce
+          n&apos;est pas le cas, écrivez-nous directement sur
           contact@jiconstruction.fr
         </p>
       </div>
@@ -68,7 +63,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder="Ex: Jean Dupont"
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
           <Field>
@@ -83,7 +78,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder="Ex: jean.dupont@email.com"
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
           <Field>
@@ -98,7 +93,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder="Ex: Renseignement bungalow Le Lodge"
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
           <Field>
@@ -113,7 +108,7 @@ export function ContactForm() {
               rows={4}
               placeholder="Votre message..."
               required
-              className="bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:border-white/60"
+              className="border-white/30 bg-white/20 text-white placeholder:text-white/50 focus:border-white/60"
             />
           </Field>
         </FieldSet>

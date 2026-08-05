@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import React from "react";
-import { motion } from "framer-motion";
-import { Award, CheckCircle, Users, HardHat } from "lucide-react";
+import React from "react"
+import { motion } from "framer-motion"
+import { Award, CheckCircle, Users, HardHat } from "lucide-react"
 
 const stats = [
   {
@@ -25,16 +25,16 @@ const stats = [
     value: "10 ans",
     label: "Garantie décennale",
   },
-];
+]
 
 export function Stats() {
   return (
-    <section className="py-20 text-white w-full relative overflow-hidden bg-[url('/brique.jpg')] bg-cover bg-center before:absolute before:inset-0 before:bg-black/60">
+    <section className="relative w-full overflow-hidden bg-[url('/brique.jpg')] bg-cover bg-center py-20 text-white before:absolute before:inset-0 before:bg-black/60">
       {/* Decorative background grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px]" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-2 gap-10 md:gap-16 lg:grid-cols-4">
           {stats.map((stat, idx) => {
             return (
               <motion.div
@@ -43,19 +43,19 @@ export function Stats() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="flex flex-col items-center text-center gap-3"
+                className="flex flex-col items-center gap-3 text-center"
               >
-                <span className="text-3xl md:text-5xl font-extrabold text-white">
+                <span className="text-3xl font-extrabold text-white md:text-5xl">
                   {stat.value}
                 </span>
-                <span className="text-xs md:text-sm text-white/80 font-semibold tracking-wider uppercase mt-1">
+                <span className="mt-1 text-xs font-semibold tracking-wider text-white/80 uppercase md:text-sm">
                   {stat.label}
                 </span>
               </motion.div>
-            );
+            )
           })}
         </div>
       </div>
     </section>
-  );
+  )
 }

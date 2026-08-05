@@ -2,14 +2,23 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 function Field({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="field" className={cn("flex flex-col gap-2", className)} {...props} />
+  return (
+    <div
+      data-slot="field"
+      className={cn("flex flex-col gap-2", className)}
+      {...props}
+    />
+  )
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="field-description"
-      className={cn("text-sm text-muted-foreground text-neutral-500", className)}
+      className={cn(
+        "text-sm text-muted-foreground text-neutral-500",
+        className
+      )}
       {...props}
     />
   )
@@ -30,7 +39,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<"label">) {
     <label
       data-slot="field-label"
       className={cn(
-        "text-xs font-bold uppercase tracking-wider text-neutral-600",
+        "text-xs font-bold tracking-wider text-neutral-600 uppercase",
         className
       )}
       {...props}
