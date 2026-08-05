@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 
 export function ProjectShowcaseGrid() {
   const cards = [
@@ -98,7 +98,7 @@ export function ProjectShowcaseGrid() {
               Découvrez Nos Projets de Bureaux et Commerces
             </h3>
             <p className="text-neutral-500 text-sm leading-relaxed">
-              Consultez notre base de chantiers tertiaires et configurations commerciales locales. Obtenez de l'aide auprès de nos experts BTP certifiés.
+              Consultez notre base de chantiers tertiaires et configurations commerciales locales. Obtenez de l&apos;aide auprès de nos experts BTP certifiés.
             </p>
 
             <div className="flex flex-col gap-1 border-t border-neutral-200/60 pt-4">

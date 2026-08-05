@@ -18,7 +18,7 @@ export function BungalowsPreview() {
             </h2>
           </div>
           <p className="text-neutral-500 leading-relaxed">
-            Nous concevons et assemblons des bungalows haut de gamme, isolés et prêts à habiter. Conçus pour durer, ils allient esthétisme contemporain et respect de l'environnement.
+            Nous concevons et assemblons des bungalows haut de gamme, isolés et prêts à habiter. Conçus pour durer, ils allient esthétisme contemporain et respect de l&apos;environnement.
           </p>
 
           <ul className="space-y-3">

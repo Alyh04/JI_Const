@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export interface CardItem {
@@ -50,7 +51,7 @@ export const ExpandingCards = React.forwardRef<
         .join(" ");
       return { gridTemplateRows: rows };
     }
-  }, [activeIndex, items.length, isDesktop]);
+  }, [activeIndex, items, isDesktop]);
 
   const handleInteraction = (index: number) => {
     setActiveIndex(index);
@@ -89,9 +90,11 @@ export const ExpandingCards = React.forwardRef<
           tabIndex={0}
           data-active={activeIndex === index}
         >
-          <img
+          <Image
             src={item.imgSrc}
             alt={item.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="absolute inset-0 h-full w-full object-cover transition-all duration-300 ease-out group-data-[active=true]:scale-100 group-data-[active=true]:grayscale-0 scale-110 grayscale"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
