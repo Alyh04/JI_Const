@@ -1,0 +1,13 @@
+# Modèle de message de commit (Conventional Commits)
+#
+#   <type>(<scope>): <sujet>
+#
+#   <corps>
+#
+# Types : feat, fix, docs, style, refactor, perf, test, build, ci, chore
+# Exemples :
+#   feat(forms): ajoute l'envoi du formulaire de devis par email
+#   fix(navbar): corrige l'état actif au changement de page
+#   docs(readme): documente les commandes d'installation
+
+# --- Laissez ce fichier vide de messages automatiques, tapez votre commit ---
