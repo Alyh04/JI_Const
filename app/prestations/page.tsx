@@ -1,9 +1,16 @@
-"use client";
+"use client"
 
-import React from "react";
-import { motion } from "framer-motion";
-import { HardHat, Home, Paintbrush, Hammer, Wrench, Compass } from "lucide-react";
-import { ExpandingCards, CardItem } from "@/components/ui/expanding-cards";
+import React from "react"
+import { motion } from "framer-motion"
+import {
+  HardHat,
+  Home,
+  Paintbrush,
+  Hammer,
+  Wrench,
+  Compass,
+} from "lucide-react"
+import { ExpandingCards, CardItem } from "@/components/ui/expanding-cards"
 
 const prestationCards: CardItem[] = [
   {
@@ -61,17 +68,17 @@ const prestationCards: CardItem[] = [
     icon: <Compass size={24} />,
     linkHref: "/devis",
   },
-];
+]
 
 export default function PrestationsPage() {
   return (
-    <div className="bg-white min-h-screen py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+    <div className="min-h-screen bg-white px-6 py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-16 max-w-3xl text-center">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xs font-bold uppercase tracking-wider text-primary"
+            className="text-xs font-bold tracking-wider text-primary uppercase"
           >
             Nos Compétences
           </motion.span>
@@ -79,7 +86,7 @@ export default function PrestationsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold text-neutral-900 mt-2 tracking-tight"
+            className="mt-2 text-4xl font-extrabold tracking-tight text-neutral-900 md:text-5xl"
           >
             Prestations BTP sur Mesure
           </motion.h1>
@@ -87,9 +94,11 @@ export default function PrestationsPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-neutral-500 mt-4 text-base md:text-lg"
+            className="mt-4 text-base text-neutral-500 md:text-lg"
           >
-            JI Construction réalise tous vos projets de construction, de rénovation et d&apos;aménagement avec un savoir-faire d&apos;excellence.
+            JI Construction réalise tous vos projets de construction, de
+            rénovation et d&apos;aménagement avec un savoir-faire
+            d&apos;excellence.
           </motion.p>
         </div>
 
@@ -98,5 +107,5 @@ export default function PrestationsPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import React from "react";
-import { motion } from "framer-motion";
-import { HardHat, Home, Hammer, ArrowRight } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
+import React from "react"
+import { motion } from "framer-motion"
+import { HardHat, Home, Hammer, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardFooter,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+} from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 
 const serviceCards = [
   {
@@ -33,22 +33,23 @@ const serviceCards = [
     desc: "Travaux de couverture, toiture, charpentes traditionnelles et pose de dalles de béton.",
     image: "/Ma%C3%A7onnerie.jpg",
   },
-];
+]
 
 export function Services() {
   return (
-    <section className="py-24 px-6 bg-neutral-50 dark:bg-neutral-950/20 w-full">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1">
+    <section className="w-full bg-neutral-50 px-6 py-24 dark:bg-neutral-950/20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-16 max-w-2xl text-center">
+          <h2 className="mt-1 text-3xl font-extrabold text-neutral-900 md:text-4xl dark:text-neutral-50">
             Nos Domaines d&apos;Intervention
           </h2>
-          <p className="text-neutral-500 mt-3 text-sm md:text-base">
-            Découvrez nos spécialités en BTP et structure de loisir haut de gamme.
+          <p className="mt-3 text-sm text-neutral-500 md:text-base">
+            Découvrez nos spécialités en BTP et structure de loisir haut de
+            gamme.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {serviceCards.map((service, index) => (
             <motion.div
               key={index}
@@ -57,14 +58,14 @@ export function Services() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <Card className="relative w-full pt-0 h-full">
-                <div className="absolute inset-0 z-30 aspect-video bg-black/35 rounded-t-xl" />
+              <Card className="relative h-full w-full pt-0">
+                <div className="absolute inset-0 z-30 aspect-video rounded-t-xl bg-black/35" />
                 <Image
                   src={service.image}
                   alt={service.title}
                   width={800}
                   height={450}
-                  className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40 rounded-t-xl"
+                  className="relative z-20 aspect-video w-full rounded-t-xl object-cover brightness-60 grayscale dark:brightness-40"
                 />
                 <CardHeader>
                   <CardTitle>{service.title}</CardTitle>
@@ -83,5 +84,5 @@ export function Services() {
         </div>
       </div>
     </section>
-  );
+  )
 }

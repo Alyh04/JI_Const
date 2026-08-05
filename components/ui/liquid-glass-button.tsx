@@ -1,28 +1,27 @@
-"use client";
+"use client"
 
-import React from "react";
-import { cn } from "@/lib/utils";
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
+import React from "react"
+import { cn } from "@/lib/utils"
+import { Slot } from "@radix-ui/react-slot"
+import { cva, type VariantProps } from "class-variance-authority"
 
 // Metal button variations schema
 const metalVariants = cva(
-  "relative inline-flex items-center justify-center font-semibold rounded-xl overflow-hidden border transition-all duration-300 shadow-md active:translate-y-0.5",
+  "relative inline-flex items-center justify-center overflow-hidden rounded-xl border font-semibold shadow-md transition-all duration-300 active:translate-y-0.5",
   {
     variants: {
       color: {
         default:
-          "bg-neutral-800 hover:bg-neutral-900 text-white border-neutral-700/50 shadow-neutral-900/10",
+          "border-neutral-700/50 bg-neutral-800 text-white shadow-neutral-900/10 hover:bg-neutral-900",
         primary:
-          "bg-primary hover:bg-primary/95 text-white border-primary/20 shadow-primary/20",
+          "border-primary/20 bg-primary text-white shadow-primary/20 hover:bg-primary/95",
         success:
-          "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-500/20 shadow-emerald-500/15",
+          "border-emerald-500/20 bg-emerald-600 text-white shadow-emerald-500/15 hover:bg-emerald-700",
         error:
-          "bg-rose-600 hover:bg-rose-700 text-white border-rose-500/20 shadow-rose-500/15",
-        gold:
-          "bg-amber-500 hover:bg-amber-600 text-neutral-950 border-amber-400/30 font-bold shadow-amber-500/20",
+          "border-rose-500/20 bg-rose-600 text-white shadow-rose-500/15 hover:bg-rose-700",
+        gold: "border-amber-400/30 bg-amber-500 font-bold text-neutral-950 shadow-amber-500/20 hover:bg-amber-600",
         bronze:
-          "bg-orange-800 hover:bg-orange-900 text-white border-orange-700/40 shadow-orange-800/20",
+          "border-orange-700/40 bg-orange-800 text-white shadow-orange-800/20 hover:bg-orange-900",
       },
       size: {
         default: "px-6 py-3 text-sm",
@@ -35,52 +34,58 @@ const metalVariants = cva(
       size: "default",
     },
   }
-);
+)
 
 export interface MetalButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
+  extends
+    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
     VariantProps<typeof metalVariants> {
-  asChild?: boolean;
+  asChild?: boolean
 }
 
-export const MetalButton = React.forwardRef<HTMLButtonElement, MetalButtonProps>(
-  ({ className, color, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp
-        className={cn(metalVariants({ color, size, className }), "group/metal")}
-        ref={ref}
-        {...props}
-      >
-        {/* Shine highlight animation overlay */}
-        <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/metal:animate-[shimmer_1.5s_infinite]" />
-        <span className="relative z-10">{props.children}</span>
-      </Comp>
-    );
-  }
-);
-MetalButton.displayName = "MetalButton";
+export const MetalButton = React.forwardRef<
+  HTMLButtonElement,
+  MetalButtonProps
+>(({ className, color, size, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot : "button"
+  return (
+    <Comp
+      className={cn(metalVariants({ color, size, className }), "group/metal")}
+      ref={ref}
+      {...props}
+    >
+      {/* Shine highlight animation overlay */}
+      <span className="absolute inset-0 h-full w-full -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover/metal:animate-[shimmer_1.5s_infinite]" />
+      <span className="relative z-10">{props.children}</span>
+    </Comp>
+  )
+})
+MetalButton.displayName = "MetalButton"
 
 // LiquidButton with glass & liquid organic layout
 export interface LiquidButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  className?: string;
-  children: React.ReactNode;
+  className?: string
+  children: React.ReactNode
 }
 
-export function LiquidButton({ className, children, ...props }: LiquidButtonProps) {
+export function LiquidButton({
+  className,
+  children,
+  ...props
+}: LiquidButtonProps) {
   return (
     <button
       className={cn(
-        "relative overflow-hidden group/liquid px-8 py-4 font-semibold text-primary border border-primary/30 rounded-xl bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md hover:text-white transition-colors duration-500 shadow-sm",
+        "group/liquid relative overflow-hidden rounded-xl border border-primary/30 bg-white/40 px-8 py-4 font-semibold text-primary shadow-sm backdrop-blur-md transition-colors duration-500 hover:text-white dark:bg-neutral-900/40",
         className
       )}
       {...props}
     >
       {/* Liquid background shapes bubble expansion */}
-      <span className="absolute inset-0 w-full h-full bg-primary -translate-y-full group-hover/liquid:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)] -z-10 rounded-xl" />
+      <span className="absolute inset-0 -z-10 h-full w-full -translate-y-full rounded-xl bg-primary transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)] group-hover/liquid:translate-y-0" />
       <span className="relative z-10 flex items-center justify-center gap-2">
         {children}
       </span>
     </button>
-  );
+  )
 }

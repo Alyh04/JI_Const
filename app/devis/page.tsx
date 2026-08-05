@@ -3,7 +3,7 @@ import { DevisForm } from "@/components/forms/devis-form"
 
 export default function DevisPage() {
   return (
-    <div className="bg-white min-h-screen py-20 px-6 relative overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden bg-white px-6 py-20">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <div
@@ -12,16 +12,16 @@ export default function DevisPage() {
         />
         <div className="absolute inset-0 bg-black/60" />
       </div>
-      <div className="max-w-3xl mx-auto relative z-10">
-        <div className="bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl p-8 md:p-12 shadow-lg">
-          <div className="text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-white/70">
+      <div className="relative z-10 mx-auto max-w-3xl">
+        <div className="rounded-3xl border border-white/30 bg-white/20 p-8 shadow-lg backdrop-blur-xl md:p-12">
+          <div className="mb-10 text-center">
+            <span className="text-xs font-bold tracking-wider text-white/70 uppercase">
               Estimation Gratuite
             </span>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-white mt-2">
+            <h1 className="mt-2 text-3xl font-extrabold text-white md:text-4xl">
               Demande de Devis
             </h1>
-            <p className="text-white/60 mt-2 text-sm md:text-base">
+            <p className="mt-2 text-sm text-white/60 md:text-base">
               Remplissez ce formulaire pour recevoir une estimation de vos
               travaux.
             </p>
