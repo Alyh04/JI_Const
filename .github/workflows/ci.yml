@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Récupération du code source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configuration de Node.js 22
         uses: actions/setup-node@v4
@@ -44,7 +44,7 @@ jobs:
     needs: quality
     steps:
       - name: Récupération du code source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configuration de Node.js 22
         uses: actions/setup-node@v4
